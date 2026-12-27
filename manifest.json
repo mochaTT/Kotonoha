@@ -1,17 +1,37 @@
 {
   "name": "ことのは - 古文単語",
   "short_name": "ことのは",
-  "description": "古文単語と、言の葉の物語。",
+  "description": "古文単語と、言の葉の物語。自分で単語を追加して学習できる冒険型の単語アプリ。",
+  "id": "./index.html",
   "lang": "ja",
+  "dir": "ltr",
+  "categories": [
+    "education"
+  ],
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#eef7f3",
-  "theme_color": "#12525c",
+  "theme_color": "#eef7f3",
   "icons": [
-    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "purpose": "any",
+      "sizes": "192x192",
+      "src": "icons/icon-192.png",
+      "type": "image/png"
+    },
+    {
+      "purpose": "any",
+      "sizes": "512x512",
+      "src": "icons/icon-512.png",
+      "type": "image/png"
+    },
+    {
+      "purpose": "maskable",
+      "sizes": "512x512",
+      "src": "icons/icon-512.png",
+      "type": "image/png"
+    }
   ]
 }
