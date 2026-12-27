@@ -1059,6 +1059,7 @@ button.eq-slot{cursor:pointer; font:inherit; color:inherit;}
 .collect-lv{top:8px; bottom:auto; left:8px;}
 /* 季節バナー */
 .gacha-banner.banner-christmas{background:linear-gradient(140deg,#14532d,#1d7a4f 55%,#b91c1c);}
+.gacha-banner.banner-newyear{background:linear-gradient(140deg,#8f1d2c,#c0392b 50%,#e8a93d);}
 .gacha-banner.banner-winter{background:linear-gradient(140deg,#1e3a5f,#3a7ca5 60%,#9fd4e8);}
 .gacha-banner.banner-spring{background:linear-gradient(140deg,#c2557a,#f2a0b5 60%,#fde2ec);}
 .gacha-banner.banner-summer{background:linear-gradient(140deg,#1c2b4a,#3b2a63 60%,#e0653a);}

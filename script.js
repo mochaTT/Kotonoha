@@ -1575,9 +1575,13 @@ const GACHA_ITEMS = [
   { id:'shaved-ice',   name:'かき氷',         rarity:'R',   type:'crystal',   color:'#ff8fab', limited:'summer' },
   { id:'autumn-leaves',name:'紅葉',           rarity:'SSR', type:'tree',      color:'#e4573d', limited:'autumn' },
   { id:'moon-dango',   name:'月見団子',       rarity:'SR',  type:'star',      color:'#f6e3b4', limited:'autumn' },
+  { id:'first-sunrise',name:'初日の出',       rarity:'SSR', type:'sunrise',   color:'#e4573d', limited:'newyear' },
+  { id:'kadomatsu',    name:'門松',           rarity:'SR',  type:'kadomatsu', color:'#2e9e6b', limited:'newyear' },
+  { id:'kagamimochi',  name:'鏡餅',           rarity:'R',   type:'kagamimochi',color:'#fff6ea', limited:'newyear' },
 ];
 const SEASONAL_PICKUPS = {
   christmas:['snowman','snow-crystal','wreath'],
+  newyear:['first-sunrise','kadomatsu','kagamimochi'],
   winter:['snowman','snow-crystal','wreath'],
   spring:['comet','sakura-mochi','hanami-dango'],
   summer:['wind-bell','fireworks','shaved-ice'],
@@ -1614,6 +1618,9 @@ function decoShapes(item){
     case 'castle': return `<rect x="22" y="28" width="20" height="28" fill="#eef2f5"/><rect x="10" y="36" width="13" height="20" fill="#dfe8ee"/><rect x="41" y="36" width="13" height="20" fill="#dfe8ee"/><path d="M20 30 L32 14 L44 30 Z" fill="${c}"/><path d="M8 38 L16 26 L24 38 Z M40 38 L48 26 L56 38 Z" fill="${c}"/><rect x="28" y="42" width="8" height="14" rx="3" fill="#7a5230"/><path d="M32 14v-6l9 3-9 3" fill="#e4573d"/>`;
     case 'galaxy': return `<path d="M6 50 C22 30 42 30 58 50" stroke="${c}" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M14 38 l1.6 4 4 1.6 -4 1.6 L14 49 l-1.6-3.8 -4-1.6 4-1.6 Z M46 18 l2 5 5 2 -5 2 -2 5 -2-5 -5-2 5-2 Z M30 10 l1.4 3.4 3.4 1.4 -3.4 1.4 L30 19.6 l-1.4-3.4 -3.4-1.4 3.4-1.4 Z" fill="#ffd76a"/><circle cx="24" cy="26" r="2.4" fill="#fff"/><circle cx="52" cy="38" r="2.4" fill="#fff"/>`;
     case 'worldtree': return `<path d="M29 56 C30 44 28 38 22 32 M35 56 C34 44 36 38 42 32 M32 56 V34" stroke="#7a5230" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="32" cy="20" r="16" fill="${c}"/><circle cx="17" cy="28" r="10" fill="#3fa66b"/><circle cx="47" cy="28" r="10" fill="#3fa66b"/><circle cx="26" cy="16" r="2.6" fill="#ffd76a"/><circle cx="40" cy="24" r="2.6" fill="#ffd76a"/><circle cx="33" cy="30" r="2.2" fill="#ffd76a"/>`;
+    case 'sunrise': return `<path d="M32 10v6M14 18l4 4M50 18l-4 4M8 34h7M49 34h7" stroke="#f2b04e" stroke-width="3.4" stroke-linecap="round"/><path d="M16 42 A16 16 0 0 1 48 42 Z" fill="${c}"/><path d="M6 48 C14 44 20 52 28 48 C36 44 42 52 58 48" stroke="#3a7ca5" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M10 56 C18 52 24 60 32 56 C40 52 46 60 54 56" stroke="#7fd4f2" stroke-width="3.4" fill="none" stroke-linecap="round"/>`;
+    case 'kadomatsu': return `<path d="M20 14 L26 44 M32 8 L32 44 M44 14 L38 44" stroke="#57b87f" stroke-width="7" stroke-linecap="round"/><path d="M20 14 L26 44 M32 8 L32 44 M44 14 L38 44" stroke="#2e9e6b" stroke-width="3" stroke-linecap="round"/><circle cx="18" cy="34" r="4" fill="#e4573d"/><circle cx="46" cy="34" r="4" fill="#e4573d"/><circle cx="32" cy="40" r="4" fill="#f2b04e"/><rect x="18" y="44" width="28" height="12" rx="3" fill="#c9a35c"/><path d="M18 50h28" stroke="#8a6d2f" stroke-width="2.4"/>`;
+    case 'kagamimochi': return `<circle cx="32" cy="14" r="6" fill="#f28c28"/><path d="M32 8 C36 4 40 4 43 6 C40 10 36 11 32 8Z" fill="#2e9e6b"/><ellipse cx="32" cy="30" rx="15" ry="9" fill="${c}" stroke="#e8dcc8" stroke-width="2"/><ellipse cx="32" cy="44" rx="21" ry="11" fill="${c}" stroke="#e8dcc8" stroke-width="2"/><rect x="14" y="54" width="36" height="5" rx="2" fill="#a9743f"/>`;
     default: return `<circle cx="32" cy="32" r="18" fill="${c}"/>`;
   }
 }
@@ -1630,8 +1637,9 @@ function rollRarity(forceSR){
 }
 // 期間限定ピックアップ：限定お守り＋週替わりのSR/SSRが排出率アップ
 function seasonalGacha(){
-  const m = new Date().getMonth()+1;
-  if(m===12) return { key:'christmas', name:'クリスマスガチャ', limitedId:'snow-crystal' };
+  const now = new Date(); const m = now.getMonth()+1; const d = now.getDate();
+  if(m===12 && d<=25) return { key:'christmas', name:'クリスマスガチャ', limitedId:'snow-crystal' };
+  if((m===12 && d>=26) || (m===1 && d<=15)) return { key:'newyear', name:'正月限定ガチャ', limitedId:'kadomatsu' };
   if(m<=2) return { key:'winter', name:'冬のお守りガチャ', limitedId:'snow-crystal' };
   if(m<=5) return { key:'spring', name:'春のお守りガチャ', limitedId:'comet' };
   if(m<=8) return { key:'summer', name:'夏祭りガチャ', limitedId:'fireworks' };
@@ -2211,7 +2219,7 @@ const ACHIEVEMENTS = [
   { id:'boss10',     name:'魔王の天敵',       desc:'ボスに10回勝つ',       get:()=>bossWinTotal(), goal:10, coins:1500, tickets:2 },
   { id:'collect12',  name:'お守りコレクター', desc:'お守りを12種集める',   get:()=>collectionCount(), goal:12, coins:500 },
   { id:'collect24',  name:'コレクターの頂',   desc:'お守りを24種集める',   get:()=>collectionCount(), goal:24, coins:2000, tickets:5 },
-  { id:'collect28',  name:'コンプリート',     desc:'お守りを全36種集める', get:()=>collectionCount(), goal:36, coins:3000, tickets:5 },
+  { id:'collect28',  name:'コンプリート',     desc:'お守りを全39種集める', get:()=>collectionCount(), goal:39, coins:3000, tickets:5 },
   { id:'chest10',    name:'トレジャーハンター', desc:'宝箱を10個開ける',   get:()=>state.game.chests, goal:10, coins:500, tickets:1 },
 ];
 function achievementState(a){
@@ -2791,7 +2799,7 @@ const TITLES = [
   { id:'streak30',   tier:'gold',    name:'鉄の意志',         desc:'30日連続学習', get:()=>state.game.streak.best, goal:30 },
   { id:'combo40',    tier:'gold',    name:'無双の連撃',       desc:'40コンボ達成', get:()=>state.game.comboBest, goal:40 },
   { id:'boss20',     tier:'gold',    name:'魔王殺し',         desc:'ボスを20回討伐', get:()=>bossWinTotal(), goal:20 },
-  { id:'collect28',  tier:'gold',    name:'完全コレクター',   desc:'お守りを全36種集める', get:()=>collectionCount(), goal:36 },
+  { id:'collect28',  tier:'gold',    name:'完全コレクター',   desc:'お守りを全39種集める', get:()=>collectionCount(), goal:39 },
   { id:'shiny1',     tier:'gold',    name:'色違いハンター',   desc:'色違いのお守りを手に入れる', get:()=>Object.keys(state.game.shiny).length, goal:1 },
   { id:'chest50',    tier:'gold',    name:'トレジャーハンター', desc:'宝箱を50個開ける', get:()=>state.game.chests, goal:50 },
   { id:'lv50',       tier:'rainbow', name:'伝説の冒険者',     desc:'レベル50到達', get:()=>level(), goal:50 },
