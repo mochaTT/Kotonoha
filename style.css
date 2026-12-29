@@ -1145,3 +1145,6 @@ html,body{overflow-x:hidden; max-width:100%;}
   filter:drop-shadow(0 3px 4px rgba(0,40,40,.30)); pointer-events:none;}
 .hero-link .fox{bottom:46px;}   /* 「世界を見る」ピルと重ならない位置 */
 .worldcard .badge{max-width:calc(100% - 72px);}
+/* 検索欄の×は自前のクリアボタンだけにする（ブラウザ標準の×を隠す） */
+.dictinput::-webkit-search-cancel-button,
+.dictinput::-webkit-search-decoration{-webkit-appearance:none; appearance:none; display:none;}
